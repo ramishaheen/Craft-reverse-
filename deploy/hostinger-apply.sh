@@ -53,7 +53,8 @@ curl -fsSL "https://codeload.github.com/ramishaheen/Craft-reverse-/tar.gz/$SRC_S
 mkdir -p /tmp/src && tar -xzf /tmp/src.tgz -C /tmp/src
 NEW=$(find /tmp/src -maxdepth 2 -type d -name twin-labs | head -1)
 [ -f "$NEW/index.html" ] && [ -f "$NEW/systems/sims/load-balancing.js" ] && [ -f "$NEW/rover/index.js" ] || { echo "download incomplete"; exit 1; }
-rm -f "$NEW/.htaccess"
+rm -f "$NEW/.htaccess" "$NEW/CLAUDE.md"   # notes for developers, not part of the website
+find "$NEW" -name '*.md' -path '*/kit/*' -delete
 [ -d /site/lab ] && mv /site/lab "$BK/lab-previous"
 cp -a "$NEW" /site/lab
 chown -R 33:33 /site/lab
