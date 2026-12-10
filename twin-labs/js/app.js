@@ -38,6 +38,7 @@ mql.addEventListener('change', () => { if (themeChoice === 'auto') applyTheme('a
 const LABS = {
   rover: () => import('../rover/index.js'),
   systems: () => import('../systems/index.js'),
+  lens: () => import('../lens/index.js'),
 };
 
 function parse() {
@@ -101,8 +102,8 @@ function renderHome() {
   main.append(rain, h('section.home',
     h('div.home-hero',
       h('div.eyebrow', '> open lab --hands-on'),
-      h('h1', 'Two labs. ', h('span.grad', 'Build it, then break it.')),
-      h('p', 'Assemble a robot car part by part in 3D and drive it, or push traffic through live models of the systems behind big websites and watch what fails.'),
+      h('h1', 'Three labs. ', h('span.grad', 'Build it, then break it.')),
+      h('p', 'Assemble a robot car part by part in 3D and drive it, push traffic through live models of the systems behind big websites and watch what fails, or set up a camera and see exactly what will be sharp.'),
       h('p.home-by', 'By ', h('a', { href: 'https://ramishaheen.cloud/', rel: 'noopener' }, 'Dr. Rami Shaheen'), ' · AI solutions for executives & VIPs')),
     h('div.lab-cards',
       card('rover', 'Rover Lab', 'Hardware · Build & drive',
@@ -112,7 +113,11 @@ function renderHome() {
       card('systems', 'Systems Lab', 'Software · Simulate & break',
         '56 live simulations of caching, load balancing, queues, payments and famous system designs, with numbers that react.',
         ['Push traffic, crash servers, flush caches', 'Guided predict–run–explain experiments', '168 quiz questions with explanations', 'Learning paths and a build-your-own-system canvas'],
-        SYSTEMS_ART, 'primary')),
+        SYSTEMS_ART, 'primary'),
+      card('lens', 'Lens Lab', 'Optics · Focus & expose',
+        'A depth-of-field and exposure simulator: pick a camera, lens, distance and aperture and see what is sharp, what blurs and how bright it will be.',
+        ['Near, far and total depth of field, plus hyperfocal distance', 'Real camera bodies, lenses and sensor sizes', 'Live monitor preview with background blur and bokeh', 'Exposure: light, shutter, ISO, filters, photo and video'],
+        LENS_ART, 'lens')),
     h('p.home-foot', 'Everything runs in your browser. Simulated numbers are simplified models chosen to make behaviour visible. ',
       h('a', { href: 'https://ramishaheen.cloud/', rel: 'noopener' }, 'ramishaheen.cloud'))));
   return binaryRain(rain);
@@ -192,5 +197,25 @@ const SYSTEMS_ART = `<svg viewBox="0 0 400 190" aria-hidden="true">
   <g fill="var(--green)"><circle cx="112" cy="95" r="4"/><circle cx="252" cy="66" r="4"/><circle cx="262" cy="123" r="4"/></g><circle cx="250" cy="95" r="4" fill="var(--red)"/>
   <g fill="var(--text)" font-family="system-ui" font-size="12" font-weight="700" text-anchor="middle">
     <text x="55" y="99">Users</text><text x="183" y="99">Balancer</text><text x="312" y="42">web-1</text><text x="312" y="99">web-2</text><text x="312" y="156">web-3</text>
+  </g>
+</svg>`;
+
+const LENS_ART = `<svg viewBox="0 0 400 190" aria-hidden="true">
+  <defs><pattern id="lg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
+  <linearGradient id="lcone" x1="0" x2="1"><stop offset="0" stop-color="var(--teal)" stop-opacity=".28"/><stop offset="1" stop-color="var(--teal)" stop-opacity=".05"/></linearGradient></defs>
+  <rect width="400" height="190" fill="url(#lg)"/>
+  <path d="M86 92 L390 30 L390 154 Z" fill="url(#lcone)"/>
+  <rect x="196" y="40" width="34" height="112" fill="var(--red)" opacity=".18"/>
+  <line x1="213" y1="40" x2="213" y2="152" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="4 3" opacity=".8"/>
+  <g fill="var(--surface-3)" stroke="var(--text-2)" stroke-width="2">
+    <rect x="30" y="76" width="44" height="32" rx="5"/><rect x="40" y="68" width="16" height="9" rx="2"/>
+    <rect x="74" y="82" width="16" height="20" rx="3"/>
+  </g>
+  <circle cx="52" cy="92" r="8" fill="none" stroke="var(--accent-2)" stroke-width="2.5"/>
+  <g fill="var(--text)"><circle cx="213" cy="66" r="9"/><path d="M200 152 l3-58 q10-10 20 0 l3 58 z"/></g>
+  <g fill="var(--text-3)" opacity=".55"><circle cx="330" cy="58" r="14"/><circle cx="352" cy="74" r="10"/><circle cx="308" cy="80" r="11"/></g>
+  <g fill="var(--amber)"><circle cx="268" cy="50" r="5" opacity=".9"/><circle cx="292" cy="62" r="7" opacity=".55"/><circle cx="258" cy="128" r="6" opacity=".7"/><circle cx="300" cy="118" r="9" opacity=".4"/></g>
+  <g font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="var(--text-2)">
+    <text x="22" y="60">50mm f/1.8</text><text x="190" y="172">in focus</text><text x="300" y="172">blur</text>
   </g>
 </svg>`;

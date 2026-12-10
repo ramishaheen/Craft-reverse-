@@ -136,6 +136,7 @@ p { margin: 0; }
 .lab-tab:hover { color: var(--text); background: var(--surface-2); }
 .lab-tab[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
 .lab-tab[data-lab="rover"][aria-current="page"] { background: var(--amber); color: var(--amber-ink); }
+.lab-tab[data-lab="lens"][aria-current="page"] { background: var(--teal); color: var(--bg); }
 .header-spacer { flex: 1; }
 .header-slot { display: flex; align-items: center; gap: 8px; }
 
@@ -238,7 +239,11 @@ textarea.input { resize: vertical; min-height: 90px; }
 .rain { position: fixed; inset: var(--header-h) 0 0 0; z-index: 0; pointer-events: none; opacity: .55; }
 .home { position: relative; z-index: 1; }
 .home-hero p { margin-top: 16px; font-size: 18px; color: var(--text-2); }
-.lab-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.lab-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.home { max-width: 1320px; }
+.lab-card[data-lab="lens"]:hover { border-color: var(--teal); }
+.btn.lens { background: var(--teal); border-color: var(--teal); color: var(--bg); }
+@media (max-width: 1180px) { .lab-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .lab-card {
   position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px;
   padding: 28px; border-radius: var(--r-xl); border: 1px solid var(--line); background: var(--surface);
