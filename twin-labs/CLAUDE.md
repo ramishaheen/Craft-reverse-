@@ -1,6 +1,6 @@
 # Labs (lab.ramishaheen.cloud)
 
-Static site, no build step: Rover Lab (`rover/`) and Systems Lab (`systems/`) behind one shell (`index.html`,
+Static site, no build step: Rover Lab (`rover/`), Systems Lab (`systems/`) and Lens Lab (`lens/`, depth of field and exposure) behind one shell (`index.html`,
 `js/app.js`, `css/theme.css`). Theme follows ramishaheen.cloud (light by default). Test locally with
 `python3 -m http.server` from this folder; the simulation contract is in `systems/kit/README.md`.
 
