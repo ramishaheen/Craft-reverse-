@@ -56,7 +56,7 @@ export default {
   standard: 'Standardni (Rec.709)',
   logGeneric: 'Log (ravan)',
   lutPreview: 'Pregled sa Rec.709 LUT-om',
-  logTip: 'Log počinje na ISO {x}; daj mu oko jedan stop više svetla (ETTR)',
+  logTip: 'Log počinje na ISO {x}; eksponiraj oko +1 stop svetlije (ETTR)',
   wb: 'Balans bele',
   filters: 'Filteri',
   nd: 'ND filter',
@@ -69,12 +69,13 @@ export default {
   filterLoss: 'Filteri oduzimaju {x} stopa svetla',
   expose: 'Pravilno eksponiraj',
   exposed: 'Ekspozicija podešena',
+  github: "Pomozi razvoj na GitHubu",
   scenes: {
     summer: 'Leto · podnevno sunce', spring: 'Proleće', autumn: 'Jesen', winter: 'Zima · sneg', overcast: 'Oblačno',
     golden: 'Zlatni sat', blue: 'Plavi sat', night: 'Noć · lampice', hall: 'Sala za venčanja', disco: 'Sala za žurke · disko svetla',
   },
   wbModes: { auto: 'Automatski (AWB)', daylight: 'Dnevno svetlo', cloudy: 'Oblačno', tungsten: 'Sijalica', kelvin: 'Kelvin (ručno)' },
   classes: { macro: 'Makro / proizvod', portrait: 'Portret', group: 'Grupa / događaj', street: 'Ulica / arhitektura', landscape: 'Pejzaž' },
-  sensors: { webcam: 'Veb kamera', phone: 'Telefon', ff: '35 mm (pun format)', '1in': '1 inč', '6x6': '6×6 (srednji format)', '6x7': '6×7 (srednji format)', custom: 'Sopstvena veličina' },
+  sensors: { mft: 'Micro Four Thirds', apsc: 'APS-C', 'apsc-canon': 'APS-C (Canon)', webcam: 'Veb kamera', phone: 'Telefon', ff: '35 mm (pun format)', '1in': '1 inč', '6x6': '6×6 (srednji format)', '6x7': '6×7 (srednji format)', custom: 'Sopstvena veličina' },
   subjects: { human: 'Osoba', desk: 'Osoba za stolom', smallDog: 'Mali pas', mediumDog: 'Srednji pas', largeDog: 'Veliki pas' },
 };

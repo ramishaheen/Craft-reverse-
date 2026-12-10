@@ -56,7 +56,7 @@ export default {
   standard: 'スタンダード（Rec.709）',
   logGeneric: 'Log（フラット）',
   lutPreview: 'Rec.709 LUT でプレビュー',
-  logTip: 'Log は ISO {x} から。約1段明るめに（ETTR）',
+  logTip: 'Log は ISO {x} から。約 +1 段明るめに（ETTR）',
   wb: 'ホワイトバランス',
   filters: 'フィルター',
   nd: 'NDフィルター',
@@ -69,12 +69,13 @@ export default {
   filterLoss: 'フィルターで {x} 段暗くなります',
   expose: '適正露出にする',
   exposed: '露出を合わせました',
+  github: "GitHub で開発に参加する",
   scenes: {
     summer: '夏・真昼の太陽', spring: '春', autumn: '秋', winter: '冬・雪', overcast: '曇り',
     golden: 'ゴールデンアワー', blue: 'ブルーアワー', night: '夜・電飾', hall: '結婚式場', disco: 'パーティー会場・ディスコ照明',
   },
   wbModes: { auto: 'オート（AWB）', daylight: '太陽光', cloudy: '曇天', tungsten: '電球', kelvin: 'ケルビン（手動）' },
   classes: { macro: 'マクロ／商品', portrait: 'ポートレート', group: 'グループ／イベント', street: 'スナップ／建築', landscape: '風景' },
-  sensors: { webcam: 'ウェブカメラ', phone: 'スマートフォン', ff: '35mm（フルサイズ）', '1in': '1インチ', mft: 'マイクロフォーサーズ', '6x6': '6×6（中判）', '6x7': '6×7（中判）', custom: 'カスタム' },
+  sensors: { apsc: 'APS-C', 'apsc-canon': 'APS-C (Canon)', webcam: 'ウェブカメラ', phone: 'スマートフォン', ff: '35mm（フルサイズ）', '1in': '1インチ', mft: 'マイクロフォーサーズ', '6x6': '6×6（中判）', '6x7': '6×7（中判）', custom: 'カスタム' },
   subjects: { human: '人物', desk: '机に向かう人', smallDog: '小型犬', mediumDog: '中型犬', largeDog: '大型犬' },
 };

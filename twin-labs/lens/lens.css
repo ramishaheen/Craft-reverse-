@@ -24,18 +24,16 @@
 .lz-diagram { cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .lz-diagram svg { display: block; width: 100%; height: auto; font-family: var(--font); }
 .lz-hint { font-size: 12px; text-align: right; margin-top: 2px; }
-.lz-ground { stroke: var(--line-2); stroke-width: 1; }
-.lz-cone { fill: var(--surface-3); opacity: .9; }
+.lz-cone { fill: color-mix(in srgb, var(--line-2) 55%, var(--surface-3)); }
 .lz-photographer { fill: var(--text); stroke: var(--text); stroke-width: 0; }
-.lz-subj-out { fill: var(--line-2); stroke: var(--line-2); stroke-width: 0; }
+.lz-photographer .lz-ph-gap { fill: var(--surface); }
+.lz-subj-out { fill: var(--text-3); stroke: var(--text-3); stroke-width: 0; opacity: .7; }
 .lz-subj-in { fill: var(--text); stroke: var(--text); stroke-width: 0; }
 .lz-band { fill: var(--red); fill-opacity: .2; }
-.lz-band-edge { stroke: var(--red); stroke-width: .8; stroke-opacity: .7; }
-.lz-focus { stroke: var(--text-3); stroke-width: .7; stroke-dasharray: 3 3; }
-.lz-dg-text { fill: var(--text-2); font-family: var(--font-mono); }
-.lz-dg-total { fill: var(--red); font-weight: 600; }
-.lz-dg-lens { fill: var(--text); font-weight: 700; font-family: var(--font-mono); }
-.lz-measure line { stroke: var(--text-3); stroke-width: .8; }
+.lz-focus, .lz-measure { stroke: var(--text-3); stroke-width: .2; }
+.lz-dg-text { fill: var(--text); }
+.lz-dg-text.in { fill: var(--text); }
+.lz-dg-lens { fill: var(--text); font-weight: 700; }
 
 /* ---------- stats ---------- */
 .lz-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
@@ -72,7 +70,12 @@
 .lz-ticks { position: absolute; left: 0; right: 0; top: 22px; height: 18px; pointer-events: none; }
 .lz-tick { position: absolute; transform: translateX(-50%); font: 500 11.5px var(--font-mono); color: var(--text-2); white-space: nowrap; }
 .lz-tick::before { content: ""; position: absolute; left: 50%; top: -5px; width: 1px; height: 4px; background: var(--line-2); }
-.lz-tick.minor { color: transparent; }
+.lz-tick.low { top: 13px; }
+.lz-tick.low::before { top: -18px; height: 17px; width: 1px; opacity: .6; }
+.lz-slider:has(.lz-tick.low) { padding-bottom: 32px; }
+.lz-foot { text-align: center; margin: 4px 0 8px; font-size: 14px; }
+.lz-foot a { display: inline-flex; align-items: center; gap: 7px; color: var(--text-2); text-decoration: none; font-weight: 600; padding: 6px 12px; border-radius: var(--r-pill); }
+.lz-foot a:hover { color: var(--text); background: var(--surface-2); }
 .lz-slider.amber input[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--amber) var(--pct, 50%), var(--surface-3) var(--pct, 50%)); }
 .lz-slider.amber input[type="range"]::-moz-range-progress { background: var(--amber); }
 .lz-slider.amber input[type="range"]::-webkit-slider-thumb { background: var(--amber); box-shadow: 0 0 0 1px var(--amber); }
@@ -135,15 +138,11 @@
 .lz-checks { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 4px; }
 .lz-expose { margin-top: 6px; }
 
-@media (max-width: 1100px) {
-  /* one column: the monitor first, then the diagram and lens controls, then light & exposure */
-  .lz-layout { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
-  .lz-left, .lz-right { display: contents; }
-  .lz-mon-title { order: 0; }
-  .lz-monitor { order: 1; max-width: 640px; width: 100%; margin: 0 auto; }
-  .lz-caption { order: 2; margin-top: -6px; }
-  .lz-left > * { order: 3; }
-  .lz-light { order: 4; }
+@media (max-width: 991.98px) { /* the original stacks below 62em */
+  /* one column: monitor and light & exposure first, then the diagram and lens controls */
+  .lz-layout { display: flex; flex-direction: column; align-items: stretch; gap: 18px; }
+  .lz-right { position: static; order: -1; }
+  .lz-monitor { max-width: 640px; width: 100%; margin: 0 auto; }
 }
 @media (max-width: 860px) {
   .lz-lang-long, .lz-globe { display: none; }
@@ -152,9 +151,15 @@
 }
 @media (max-width: 640px) {
   .lens { padding: 14px 16px 40px; }
-  .lz-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lz-pair, .lz-grid2 { grid-template-columns: minmax(0, 1fr); }
-  .lz-stat-value { font-size: 18px; }
+
+  .lz-stats { gap: 6px; }
+  .lz-stat { padding: 8px 4px; }
+  .lz-stat-label { font-size: 9.5px; letter-spacing: .06em; overflow-wrap: anywhere; }
+  .lz-stat-value { font-size: 16px; overflow-wrap: anywhere; }
   .lz-tick { font-size: 10px; }
   .lz-lensart { height: 34px; }
 }
+/* The distance, focal-length and aperture readouts show only below 1280 px, as in the original. */
+@media (min-width: 1280px) { .lz-lens-read { display: none; } }
+/* Camera/lens and sensor/subject pairs stack below 48em, as in the original; the light panel's pairs never do. */
+@media (max-width: 767.98px) { .lz-pair { grid-template-columns: minmax(0, 1fr); } }

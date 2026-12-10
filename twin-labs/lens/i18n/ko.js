@@ -56,7 +56,7 @@ export default {
   standard: '표준(Rec.709)',
   logGeneric: 'Log(플랫)',
   lutPreview: 'Rec.709 LUT로 미리보기',
-  logTip: 'Log는 ISO {x}부터; 약 1스톱 밝게 찍으세요(ETTR)',
+  logTip: 'Log는 ISO {x}부터; 약 +1스톱 밝게 찍으세요(ETTR)',
   wb: '화이트 밸런스',
   filters: '필터',
   nd: 'ND 필터',
@@ -69,12 +69,13 @@ export default {
   filterLoss: '필터가 빛을 {x}스톱 줄입니다',
   expose: '적정 노출로',
   exposed: '노출을 맞췄습니다',
+  github: "GitHub에서 함께 만들기",
   scenes: {
     summer: '여름 · 한낮의 태양', spring: '봄', autumn: '가을', winter: '겨울 · 눈', overcast: '흐림',
     golden: '골든 아워', blue: '블루 아워', night: '밤 · 전구 장식', hall: '웨딩홀', disco: '파티장 · 디스코 조명',
   },
   wbModes: { auto: '자동(AWB)', daylight: '주광', cloudy: '흐림', tungsten: '백열등', kelvin: '켈빈(수동)' },
   classes: { macro: '접사 / 제품', portrait: '인물', group: '단체 / 행사', street: '거리 / 건축', landscape: '풍경' },
-  sensors: { webcam: '웹캠', phone: '스마트폰', ff: '35mm(풀프레임)', '1in': '1인치', mft: '마이크로 포서드', '6x6': '6×6(중형)', '6x7': '6×7(중형)', custom: '사용자 지정' },
+  sensors: { apsc: 'APS-C', 'apsc-canon': 'APS-C (Canon)', webcam: '웹캠', phone: '스마트폰', ff: '35mm(풀프레임)', '1in': '1인치', mft: '마이크로 포서드', '6x6': '6×6(중형)', '6x7': '6×7(중형)', custom: '사용자 지정' },
   subjects: { human: '사람', desk: '책상에 앉은 사람', smallDog: '소형견', mediumDog: '중형견', largeDog: '대형견' },
 };

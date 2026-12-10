@@ -56,7 +56,7 @@ export default {
   standard: 'Standard (Rec.709)',
   logGeneric: 'Log (flach)',
   lutPreview: 'Vorschau mit Rec.709-LUT',
-  logTip: 'Log beginnt bei ISO {x}; etwa eine Blende mehr Licht geben (ETTR)',
+  logTip: 'Log beginnt bei ISO {x}; etwa +1 Blende heller belichten (ETTR)',
   wb: 'Weißabgleich',
   filters: 'Filter',
   nd: 'ND-Filter',
@@ -69,12 +69,13 @@ export default {
   filterLoss: 'Die Filter schlucken {x} Blendenstufen',
   expose: 'Richtig belichten',
   exposed: 'Belichtung eingestellt',
+  github: "Am Labor auf GitHub mitarbeiten",
   scenes: {
     summer: 'Sommer · Mittagssonne', spring: 'Frühling', autumn: 'Herbst', winter: 'Winter · Schnee', overcast: 'Bedeckt',
     golden: 'Goldene Stunde', blue: 'Blaue Stunde', night: 'Nacht · Lichterkette', hall: 'Hochzeitssaal', disco: 'Partysaal · Discolicht',
   },
   wbModes: { auto: 'Automatisch (AWB)', daylight: 'Tageslicht', cloudy: 'Bewölkt', tungsten: 'Glühlampe', kelvin: 'Kelvin (manuell)' },
   classes: { macro: 'Makro / Produkt', portrait: 'Porträt', group: 'Gruppe / Event', street: 'Straße / Architektur', landscape: 'Landschaft' },
-  sensors: { webcam: 'Webcam', phone: 'Smartphone', ff: '35 mm (Vollformat)', '1in': '1 Zoll', mft: 'Micro Four Thirds', '6x6': '6×6 (Mittelformat)', '6x7': '6×7 (Mittelformat)', custom: 'Eigene Größe' },
+  sensors: { apsc: 'APS-C', 'apsc-canon': 'APS-C (Canon)', webcam: 'Webcam', phone: 'Smartphone', ff: '35 mm (Vollformat)', '1in': '1 Zoll', mft: 'Micro Four Thirds', '6x6': '6×6 (Mittelformat)', '6x7': '6×7 (Mittelformat)', custom: 'Eigene Größe' },
   subjects: { human: 'Person', desk: 'Person am Schreibtisch', smallDog: 'Kleiner Hund', mediumDog: 'Mittelgroßer Hund', largeDog: 'Großer Hund' },
 };

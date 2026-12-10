@@ -20,7 +20,7 @@ export function nearestLog(list, v) {
 export function fmtShutter(t) {
   if (t >= 1) return `${Math.round(t * 10) / 10}"`;
   const d = 1 / t;
-  return `1/${d >= 100 ? Math.round(d / 5) * 5 : Math.round(d)}`;
+  return `1/${d >= 100 ? Math.round(d / 10) * 10 : Math.round(d)}`;
 }
 
 /** ISO choices a profile allows (its minimum first). */
@@ -99,13 +99,13 @@ export function evaluate(s) {
   const ev = s.sceneEv + s.intensity - filterLoss; // light reaching the sensor, as an ISO 100 EV
   let t;
   if (s.video) t = s.vShutter;
-  else if (s.mode === 'A') t = Math.min(30, Math.max(1 / 8000, shutterFor(ev, s.n, Math.max(s.iso, s.minIso))));
+  else if (s.mode === 'A') t = Math.min(30, Math.max(1 / 8000, shutterFor(ev, s.n, s.iso)));
   else t = s.shutter;
   const auto = autoIso(ev, s.n, t, s.minIso);
   const useAuto = s.video && s.autoIsoOn;
   const iso = useAuto ? auto.iso : Math.max(s.iso, s.minIso);
   const delta = ev - cameraEv(s.n, t, iso); // + = brighter than correct
-  return { ndStops, filterLoss, ev, t, iso, isoLabel: useAuto ? `AUTO ${auto.display}` : String(iso), autoAtLimit: useAuto && auto.atLimit, autoDisplay: auto.display, delta };
+  return { ndStops, filterLoss, ev, t, iso, isoLabel: useAuto ? `AUTO ${auto.display}` : String(s.iso) /* the chosen ISO, as the camera screen shows it */, autoAtLimit: useAuto && auto.atLimit, autoDisplay: auto.display, delta };
 }
 
 /**
@@ -124,13 +124,13 @@ export function exposeCorrectly(s) {
   }
   const current = s.nd === 'vnd' ? s.vnd : (ND.find(x => x.id === s.nd)?.stops ?? 0);
   let ev = base - current;
-  let t = shutterFor(ev, s.n, Math.max(s.iso, s.minIso));
+  let t = shutterFor(ev, s.n, s.iso);
   const out = {};
   if (t < 1 / 8000) {
     const nd = ndFor(log2(1 / 8000 / t) + current);
     out.nd = nd.id;
     ev = base - nd.stops;
-    t = shutterFor(ev, s.n, Math.max(s.iso, s.minIso));
+    t = shutterFor(ev, s.n, s.iso);
   }
   out.shutter = nearestLog(SHUTTERS, t);
   return out;

@@ -56,7 +56,7 @@ export default {
   standard: 'Standart (Rec.709)',
   logGeneric: 'Log (düz)',
   lutPreview: 'Rec.709 LUT ile önizleme',
-  logTip: 'Log ISO {x} ile başlar; yaklaşık bir durak fazla ışık ver (ETTR)',
+  logTip: 'Log ISO {x} ile başlar; yaklaşık +1 durak parlak pozla (ETTR)',
   wb: 'Beyaz dengesi',
   filters: 'Filtreler',
   nd: 'ND filtre',
@@ -69,12 +69,13 @@ export default {
   filterLoss: 'Filtreler {x} durak ışık kesiyor',
   expose: 'Doğru pozla',
   exposed: 'Pozlama ayarlandı',
+  github: "GitHub’da geliştirmeye katıl",
   scenes: {
     summer: 'Yaz · öğle güneşi', spring: 'İlkbahar', autumn: 'Sonbahar', winter: 'Kış · kar', overcast: 'Kapalı hava',
     golden: 'Altın saat', blue: 'Mavi saat', night: 'Gece · süs ışıkları', hall: 'Düğün salonu', disco: 'Parti salonu · disko ışıkları',
   },
   wbModes: { auto: 'Otomatik (AWB)', daylight: 'Gün ışığı', cloudy: 'Bulutlu', tungsten: 'Tungsten', kelvin: 'Kelvin (manuel)' },
   classes: { macro: 'Makro / ürün', portrait: 'Portre', group: 'Grup / etkinlik', street: 'Sokak / mimari', landscape: 'Manzara' },
-  sensors: { webcam: 'Web kamerası', phone: 'Akıllı telefon', ff: '35 mm (tam kare)', '1in': '1 inç', '6x6': '6×6 (orta format)', '6x7': '6×7 (orta format)', custom: 'Özel boyut' },
+  sensors: { mft: 'Micro Four Thirds', apsc: 'APS-C', 'apsc-canon': 'APS-C (Canon)', webcam: 'Web kamerası', phone: 'Akıllı telefon', ff: '35 mm (tam kare)', '1in': '1 inç', '6x6': '6×6 (orta format)', '6x7': '6×7 (orta format)', custom: 'Özel boyut' },
   subjects: { human: 'İnsan', desk: 'Masada oturan kişi', smallDog: 'Küçük köpek', mediumDog: 'Orta boy köpek', largeDog: 'Büyük köpek' },
 };

@@ -21,7 +21,7 @@ import { LANGS, initialLang, setLang, currentLang, t } from './i18n/index.js';
 const CSS_ID = 'lens-css';
 const STATE_KEY = 'lens:state';
 const DEFAULTS = {
-  units: 'metric', camId: '', lensId: '', s: 1828.8, f: 50, n: 1.8, sensor: 'ff', cw: 36, ch: 24, subject: 'human',
+  units: 'metric', camId: '', lensId: '', s: 72 * 25.4, f: 50, n: 1.8, sensor: 'ff', cw: 36, ch: 24, subject: 'human',
   scene: 'golden', intensity: 0, lightK: 3500, kind: 'photo', mode: 'M', shutter: 1 / 500, iso: 100, profile: 'standard', lut: false,
   wb: 'auto', wbK: 5500, vsys: 'PAL', fps: 25, vShutter: 1 / 50, autoIso: true, nd: 'none', vnd: 3, cpl: false, cplAngle: 90, uv: false,
 };
@@ -58,8 +58,9 @@ export function mount(el, rest, ctx) {
     const lenses = lensesFor(cam);
     const lens = lenses.find(l => l.id === st.lensId) || null;
     const prime = !!lens && lens.min === lens.max;
-    const fMin = lens && !prime ? lens.min : (prime ? lens.min : 3);
-    const fMax = lens && !prime ? lens.max : (prime ? lens.max : 400);
+    // A prime keeps the full 3–400 mm scale, locked at its focal length.
+    const fMin = lens && !prime ? lens.min : 3;
+    const fMax = lens && !prime ? lens.max : 400;
     const nMin = lens ? widestAt(lens, st.f) : 0.8;
     const sens = st.sensor === 'custom' ? customSensor(st.cw, st.ch) : SENSORS[st.sensor];
     const dof = depthOfField({ f: st.f, n: st.n, coc: sens.coc, s: st.s });
@@ -115,19 +116,32 @@ export function mount(el, rest, ctx) {
         input.style.setProperty('--pct', `${clamp(pct, 0, 100)}%`);
         if (tickList) {
           ticks.replaceChildren();
-          let last = -100;
+          // Every label is shown; one that would overlap its neighbour drops to a second row.
+          let lastTop = -100, lastLow = -100;
           for (const tk of tickList) {
             const p = hi > lo ? ((tk.v - lo) / (hi - lo)) * 100 : 0;
             if (p < -0.5 || p > 100.5) continue;
             const w = ticks.clientWidth || 600;
-            const show = p - last >= Math.max(o.gap ?? 6, (o.minPx ?? 30) / w * 100);
-            ticks.append(h('span.lz-tick' + (show ? '' : '.minor'), { style: { left: `calc(9px + (100% - 18px) * ${clamp(p, 0, 100) / 100})` } }, show ? tk.label : ''));
-            if (show) last = p;
+            const need = (String(tk.label).length * 7.5 + 6) / w * 100;
+            const low = p - lastTop < need && p - lastLow >= need;
+            ticks.append(h('span.lz-tick' + (low ? '.low' : ''), { style: { left: `calc(9px + (100% - 18px) * ${clamp(p, 0, 100) / 100})` } }, tk.label));
+            if (low) lastLow = p; else lastTop = p;
           }
         }
       },
     };
     input.addEventListener('input', () => { o.onInput(Number(input.value)); api.set({}); });
+    // Sliders whose values need not sit on the step grid (a 3.6 mm webcam lens on a 1 mm slider)
+    // keep a fine native step and move by the coarse step from the keyboard.
+    if (o.keyStep) input.addEventListener('keydown', e => {
+      const lo = Number(input.min), hi = Number(input.max), v = Number(input.value);
+      const next = { ArrowRight: v + o.keyStep, ArrowUp: v + o.keyStep, ArrowLeft: v - o.keyStep, ArrowDown: v - o.keyStep,
+        PageUp: v + (hi - lo) / 10, PageDown: v - (hi - lo) / 10, Home: lo, End: hi }[e.key];
+      if (next == null || input.disabled) return;
+      e.preventDefault();
+      input.value = String(Math.round(clamp(next, lo, hi) * 1000) / 1000);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
     return api;
   }
 
@@ -135,7 +149,7 @@ export function mount(el, rest, ctx) {
     const s = h('select.input', { 'aria-label': label, dataset: { k: key }, onchange: e => onChange(e.target.value), ...attrs });
     for (const o of options) {
       if (o.group) s.append(h('optgroup', { label: o.group }, o.items.map(i => h('option', { value: i.value, selected: String(i.value) === String(value) }, i.label))));
-      else s.append(h('option', { value: o.value, selected: String(o.value) === String(value) }, o.label));
+      else s.append(h('option', { value: o.value, selected: String(o.value) === String(value), disabled: !!o.placeholder, hidden: !!o.placeholder }, o.label));
     }
     return s;
   };
@@ -192,7 +206,7 @@ export function mount(el, rest, ctx) {
     ui.badge = h('span.lz-badge');
     ui.hyperBtn = h('button.btn.sm.outline.lz-hyper', { type: 'button', dataset: { k: 'hyper' }, onclick: () => {
       const dd = derive();
-      if (dd.dof.H <= SCENE_MAX) { st.s = Math.round(dd.dof.H / 10) * 10; commit(true); }
+      if (dd.dof.H <= SCENE_MAX) { st.s = Math.round(dd.dof.H / 25.4) * 25.4; /* nearest inch */ commit(true); }
     } }, t('setHyperfocal'));
 
     const unitsSeg = h('div.seg.compact.lz-units', { role: 'radiogroup', 'aria-label': t('units') },
@@ -214,11 +228,11 @@ export function mount(el, rest, ctx) {
       d.cam ? `${d.cam.brand} ${d.cam.model}` : '',
     ].filter(Boolean).join(' · ')) : null;
 
-    ui.distRead = h('span.lz-readout');
-    ui.focalRead = h('span.lz-readout');
-    ui.apRead = h('span.lz-readout');
-    ui.dist = slider({ key: 'distance', label: t('distance'), gap: 4, onInput: v => { st.s = v; commit(false); } });
-    ui.focal = slider({ key: 'focal', label: t('focal'), gap: 4.5, onInput: v => {
+    ui.distRead = h('span.lz-readout.lz-lens-read');
+    ui.focalRead = h('span.lz-readout.lz-lens-read');
+    ui.apRead = h('span.lz-readout.lz-lens-read');
+    ui.dist = slider({ key: 'distance', label: t('distance'), gap: 4, onInput: v => { st.s = Math.round(v / 25.4) * 25.4; commit(false); } });
+    ui.focal = slider({ key: 'focal', label: t('focal'), gap: 4.5, keyStep: 1, onInput: v => {
       st.f = v;
       const dd = derive();
       if (dd.lens) st.n = dd.lens.fixedAperture ? widestAt(dd.lens, v) : Math.max(st.n, widestAt(dd.lens, v));
@@ -228,13 +242,13 @@ export function mount(el, rest, ctx) {
     ui.ffeq = h('span.lz-ffeq.faint');
     ui.diff = h('div.lz-warn.orange', { hidden: true });
 
-    const sensorSel = select('sensor', t('sensor'), SENSOR_ORDER.map(id => ({ value: id, label: t(`sensors.${id}`) })), st.sensor,
-      v => { st.sensor = v; resetBody(); commit(true); });
+    const sensorSel = select('sensor', t('sensor'), [{ value: '', label: t('sensor'), placeholder: true }, ...SENSOR_ORDER.map(id => ({ value: id, label: t(`sensors.${id}`) }))], st.sensor,
+      v => { if (!v) return; st.sensor = v; resetBody(); commit(true); });
     const custom = st.sensor === 'custom' ? h('div.lz-custom',
       h('label', h('span.faint', t('width')), h('input.input', { type: 'number', min: 1, max: 100, step: 0.1, value: st.cw, dataset: { k: 'cw' }, oninput: e => { const v = Number(e.target.value); if (v > 0) { st.cw = v; commit(false); } } })),
       h('label', h('span.faint', t('height')), h('input.input', { type: 'number', min: 1, max: 100, step: 0.1, value: st.ch, dataset: { k: 'ch' }, oninput: e => { const v = Number(e.target.value); if (v > 0) { st.ch = v; commit(false); } } }))) : null;
-    const subjSel = select('subject', t('subject'), Object.keys(SUBJECTS).map(id => ({ value: id, label: t(`subjects.${id}`) })), st.subject,
-      v => { st.subject = v; commit(true); });
+    const subjSel = select('subject', t('subject'), [{ value: '', label: t('subject'), placeholder: true }, ...Object.keys(SUBJECTS).map(id => ({ value: id, label: t(`subjects.${id}`) }))], st.subject,
+      v => { if (!v) return; st.subject = v; commit(true); });
 
     const presets = h('div.lz-presets', PRESETS.map(p => h('button.btn.sm.outline', { type: 'button', dataset: { k: `preset-${p.name}` }, onclick: () => {
       st.f = p.f; st.n = p.n; st.sensor = p.sensor; st.s = p.d; resetBody(); commit(true);
@@ -259,7 +273,10 @@ export function mount(el, rest, ctx) {
           h('div.lz-field', label('sensor', t('sensor')), sensorSel),
           h('div.lz-field', label('subject', t('subject')), subjSel)),
         custom),
-      h('div.lz-presets-box', h('div.eyebrow', t('presets')), presets));
+      h('div.lz-presets-box', h('div.eyebrow', t('presets')), presets),
+      h('p.lz-foot', h('a', { href: 'https://github.com/ramishaheen/Craft-reverse-', target: '_blank', rel: 'noopener' },
+        h('span', { html: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.3-4-2-6-2.5M15 22v-3.5c0-1 .1-1.5-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.8 5.8 3.1 5.8 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9.5c0 4.6 2.7 5.7 5.5 6-.6.5-.6 1.2-.5 2V22"/></svg>' }),
+        t('github'))));
 
     // Right column: monitor and light & exposure.
     const monHost = h('div.lz-monitor');
@@ -297,7 +314,7 @@ export function mount(el, rest, ctx) {
         field(t('videoSystem'), select('vsys', t('videoSystem'), [{ value: 'PAL', label: 'PAL (50 Hz)' }, { value: 'NTSC', label: 'NTSC (60 Hz)' }], st.vsys, v => {
           st.vsys = v; st.fps = VIDEO[v].fps[0]; st.vShutter = shutter180(v, st.fps); commit(true);
         })),
-        field(t('frameRate'), select('fps', t('frameRate'), sys.fps.map(f => ({ value: f, label: f === 24 ? '24p (23.976)' : `${f}p` })), st.fps, v => {
+        field(t('frameRate'), select('fps', t('frameRate'), sys.fps.map(f => ({ value: f, label: f === 24 ? '24p (23.98)' : `${f}p` })), st.fps, v => {
           st.fps = Number(v); st.vShutter = shutter180(st.vsys, st.fps); commit(true);
         })),
         field(t('shutter'), select('vshutter', t('shutter'), videoShutters(st.vsys, st.fps).map(x => ({ value: x, label: fmtShutter(x) })), st.vShutter, v => { st.vShutter = Number(v); commit(true); })),
@@ -387,12 +404,12 @@ export function mount(el, rest, ctx) {
     const distTicks = st.units === 'imperial'
       ? Array.from({ length: 16 }, (_, i) => ({ v: (i + 1) * 2 * 304.8, label: `${(i + 1) * 2}'` }))
       : Array.from({ length: 10 }, (_, i) => ({ v: (i + 1) * 1000, label: `${i + 1}m` }));
-    ui.dist.set({ min: DIST_MIN, max: DIST_MAX, step: 1, value: st.s, tickList: distTicks });
+    ui.dist.set({ min: DIST_MIN, max: DIST_MAX, step: 25.4, value: st.s, tickList: distTicks });
     const fTicks = !d.lens || d.prime ? FOCAL_TICKS : (() => {
       const q = (d.fMax - d.fMin) / 10;
       return [d.fMin, ...FOCAL_TICKS.filter(x => x > d.fMin + q && x < d.fMax - q), d.fMax];
     })();
-    ui.focal.set({ min: d.fMin, max: d.prime ? d.fMax + 0.0001 : d.fMax, step: d.prime ? 0.1 : 1, value: st.f, disabled: d.prime, tickList: d.prime ? [{ v: d.fMin, label: String(d.fMin) }] : fTicks.map(v => ({ v, label: String(v) })) });
+    ui.focal.set({ min: d.fMin, max: d.fMax, step: 0.1, value: st.f, disabled: d.prime, tickList: fTicks.map(v => ({ v, label: String(v) })) });
     ui.ap.set({ min: d.nMin, max: 22, step: 0.1, value: st.n, disabled: !!d.lens?.fixedAperture, tickList: APERTURE_TICKS.filter(v => v >= d.nMin).map(v => ({ v, label: String(v) })) });
     ui.distRead.textContent = fmt(st.s, 1);
     ui.focalRead.textContent = `${Math.round(st.f * 10) / 10} mm`;
@@ -441,7 +458,7 @@ export function mount(el, rest, ctx) {
 
     // Drawings.
     const vfov = verticalFov(sens.h, st.f);
-    diagram.render({ s: Math.min(st.s, SCENE_MAX), nearC: dof.nearC, farC: dof.farC, subject: st.subject, f: Math.round(st.f * 10) / 10, n: st.n, vfov, system: st.units, label: t('diagram') });
+    diagram.render({ s: st.s, nearC: dof.nearC, farC: dof.farC, subject: st.subject, f: st.f, n: st.n, vfov, system: st.units, label: t('diagram') });
     const ndTag = st.nd === 'vnd' ? `VND ${st.vnd}` : st.nd !== 'none' ? st.nd : '';
     monitor.render({
       f: st.f, n: st.n, coc: sens.coc, s: st.s, sensorH: sens.h, subject: st.subject, pal: d.scene.pal, delta: ex.delta,

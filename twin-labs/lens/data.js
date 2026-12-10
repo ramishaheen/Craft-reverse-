@@ -311,15 +311,15 @@ export const DIST_MAX = 10160;
 
 /** Quick presets: focal (mm), aperture, distance (mm), sensor. */
 export const PRESETS = [
-  { name: 'Webcam',       f: 3.6, n: 2.8, d: 914.4,  sensor: 'webcam' },
-  { name: 'Smartphone',   f: 4.3, n: 2,   d: 914.4,  sensor: 'phone' },
-  { name: 'APS-C · 35mm', f: 35,  n: 1.8, d: 1828.8, sensor: 'apsc' },
-  { name: 'FF · 28mm',    f: 28,  n: 1.4, d: 1219.2, sensor: 'ff' },
-  { name: 'FF · 35mm',    f: 35,  n: 1.4, d: 1524,   sensor: 'ff' },
-  { name: 'FF · 50mm',    f: 50,  n: 1.8, d: 1828.8, sensor: 'ff' },
-  { name: 'FF · 70mm',    f: 70,  n: 2.8, d: 2438.4, sensor: 'ff' },
-  { name: '6×6 · 80mm',   f: 80,  n: 2.8, d: 2286,   sensor: '6x6' },
-  { name: '6×7 · 80mm',   f: 80,  n: 2.8, d: 2032,   sensor: '6x7' },
+  { name: 'Webcam',       f: 3.6, n: 2.8, d: 36 * 25.4,  sensor: 'webcam' },
+  { name: 'Smartphone',   f: 4.3, n: 2,   d: 36 * 25.4,  sensor: 'phone' },
+  { name: 'APS-C - 35mm', f: 35,  n: 1.8, d: 72 * 25.4, sensor: 'apsc' },
+  { name: 'FF - 28mm',    f: 28,  n: 1.4, d: 48 * 25.4, sensor: 'ff' },
+  { name: 'FF - 35mm',    f: 35,  n: 1.4, d: 60 * 25.4, sensor: 'ff' },
+  { name: 'FF - 50mm',    f: 50,  n: 1.8, d: 72 * 25.4, sensor: 'ff' },
+  { name: 'FF - 70mm',    f: 70,  n: 2.8, d: 96 * 25.4, sensor: 'ff' },
+  { name: '6x6 - 80mm',   f: 80,  n: 2.8, d: 90 * 25.4, sensor: '6x6' },
+  { name: '6x7 - 80mm',   f: 80,  n: 2.8, d: 80 * 25.4, sensor: '6x7' },
 ];
 
 export const FOCAL_TICKS = [14, 28, 35, 50, 70, 85, 100, 135, 155, 200];

@@ -56,7 +56,7 @@ export default {
   standard: '标准（Rec.709）',
   logGeneric: 'Log（平坦）',
   lutPreview: '用 Rec.709 LUT 预览',
-  logTip: 'Log 从 ISO {x} 起；多给约一档曝光（ETTR）',
+  logTip: 'Log 从 ISO {x} 起；曝光约 +1 档（ETTR）',
   wb: '白平衡',
   filters: '滤镜',
   nd: 'ND 减光镜',
@@ -69,12 +69,13 @@ export default {
   filterLoss: '滤镜减少 {x} 档光线',
   expose: '自动正确曝光',
   exposed: '已设定曝光',
+  github: "在 GitHub 上参与改进",
   scenes: {
     summer: '夏季 · 正午阳光', spring: '春季', autumn: '秋季', winter: '冬季 · 雪景', overcast: '阴天',
     golden: '黄金时刻', blue: '蓝调时刻', night: '夜晚 · 串灯', hall: '婚礼大厅', disco: '派对大厅 · 迪斯科灯光',
   },
   wbModes: { auto: '自动（AWB）', daylight: '日光', cloudy: '阴天', tungsten: '白炽灯', kelvin: '色温（手动）' },
   classes: { macro: '微距 / 产品', portrait: '人像', group: '合影 / 活动', street: '街拍 / 建筑', landscape: '风光' },
-  sensors: { webcam: '网络摄像头', phone: '智能手机', ff: '35mm（全画幅）', '1in': '1 英寸', mft: 'M4/3', '6x6': '6×6（中画幅）', '6x7': '6×7（中画幅）', custom: '自定义尺寸' },
+  sensors: { apsc: 'APS-C', 'apsc-canon': 'APS-C (Canon)', webcam: '网络摄像头', phone: '智能手机', ff: '35mm（全画幅）', '1in': '1 英寸', mft: 'M4/3', '6x6': '6×6（中画幅）', '6x7': '6×7（中画幅）', custom: '自定义尺寸' },
   subjects: { human: '人物', desk: '坐在桌前的人', smallDog: '小型犬', mediumDog: '中型犬', largeDog: '大型犬' },
 };

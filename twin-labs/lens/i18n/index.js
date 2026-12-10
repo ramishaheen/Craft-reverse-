@@ -14,7 +14,7 @@ export const LANGS = [
   { code: 'fr', label: 'Français' },
   { code: 'ru', label: 'Русский' },
   { code: 'ja', label: '日本語' },
-  { code: 'zh', label: '中文（简体）' },
+  { code: 'zh', label: '中文（普通话）' },
   { code: 'ko', label: '한국어' },
 ];
 

@@ -51,10 +51,8 @@ export function fmtLen(mm, system, digits = 0) {
   if (!Number.isFinite(mm)) return '∞';
   if (system === 'imperial') {
     const inches = mm / 25.4;
-    let ft = Math.floor(inches / 12);
-    let rest = inches - ft * 12;
-    if (Number(rest.toFixed(digits)) >= 12) { ft += 1; rest = 0; }
-    return `${ft}' ${rest.toFixed(digits)}"`;
+    const ft = Math.floor(inches / 12);
+    return `${ft}' ${(inches % 12).toFixed(digits)}"`;
   }
   return `${(mm / 10).toFixed(digits)} cm`;
 }

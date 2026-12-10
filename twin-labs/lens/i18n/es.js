@@ -56,7 +56,7 @@ export default {
   standard: 'Estándar (Rec.709)',
   logGeneric: 'Log (plano)',
   lutPreview: 'Vista previa con LUT Rec.709',
-  logTip: 'Log empieza en ISO {x}; dale aproximadamente un paso más de luz (ETTR)',
+  logTip: 'Log empieza en ISO {x}; expón cerca de +1 paso más claro (ETTR)',
   wb: 'Balance de blancos',
   filters: 'Filtros',
   nd: 'Filtro ND',
@@ -69,12 +69,13 @@ export default {
   filterLoss: 'Los filtros restan {x} pasos de luz',
   expose: 'Exponer correctamente',
   exposed: 'Exposición ajustada',
+  github: "Ayuda a mejorarlo en GitHub",
   scenes: {
     summer: 'Verano · sol de mediodía', spring: 'Primavera', autumn: 'Otoño', winter: 'Invierno · nieve', overcast: 'Nublado',
     golden: 'Hora dorada', blue: 'Hora azul', night: 'Noche · guirnalda de luces', hall: 'Salón de bodas', disco: 'Salón de fiestas · luces de discoteca',
   },
   wbModes: { auto: 'Automático (AWB)', daylight: 'Luz de día', cloudy: 'Nublado', tungsten: 'Tungsteno', kelvin: 'Kelvin (manual)' },
   classes: { macro: 'Macro / producto', portrait: 'Retrato', group: 'Grupo / evento', street: 'Calle / arquitectura', landscape: 'Paisaje' },
-  sensors: { webcam: 'Cámara web', phone: 'Teléfono', ff: '35 mm (formato completo)', '1in': '1 pulgada', '6x6': '6×6 (formato medio)', '6x7': '6×7 (formato medio)', custom: 'Tamaño propio' },
+  sensors: { mft: 'Micro Four Thirds', apsc: 'APS-C', 'apsc-canon': 'APS-C (Canon)', webcam: 'Cámara web', phone: 'Teléfono', ff: '35 mm (formato completo)', '1in': '1 pulgada', '6x6': '6×6 (formato medio)', '6x7': '6×7 (formato medio)', custom: 'Tamaño propio' },
   subjects: { human: 'Persona', desk: 'Persona en un escritorio', smallDog: 'Perro pequeño', mediumDog: 'Perro mediano', largeDog: 'Perro grande' },
 };

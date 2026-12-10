@@ -56,7 +56,7 @@ export default {
   standard: 'Standard (Rec.709)',
   logGeneric: 'Log (flat)',
   lutPreview: 'Preview with a Rec.709 LUT',
-  logTip: 'Log starts at ISO {x}; give it about one stop more light (ETTR)',
+  logTip: 'Log starts at ISO {x}; expose about +1 stop brighter (ETTR)',
   wb: 'White balance',
   filters: 'Filters',
   nd: 'ND filter',
@@ -69,6 +69,7 @@ export default {
   filterLoss: 'Filters take away {x} stops of light',
   expose: 'Expose correctly',
   exposed: 'Exposure set',
+  github: "Help build it on GitHub",
   scenes: {
     summer: 'Summer · midday sun', spring: 'Spring', autumn: 'Autumn', winter: 'Winter · snow', overcast: 'Overcast',
     golden: 'Golden hour', blue: 'Blue hour', night: 'Night · string lights', hall: 'Wedding hall', disco: 'Party hall · disco lights',

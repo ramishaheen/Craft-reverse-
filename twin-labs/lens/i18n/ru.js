@@ -56,7 +56,7 @@ export default {
   standard: 'Стандартный (Rec.709)',
   logGeneric: 'Log (плоский)',
   lutPreview: 'Превью с LUT Rec.709',
-  logTip: 'Log начинается с ISO {x}; добавьте примерно ступень света (ETTR)',
+  logTip: 'Log начинается с ISO {x}; экспонируйте примерно на +1 ступень ярче (ETTR)',
   wb: 'Баланс белого',
   filters: 'Фильтры',
   nd: 'ND-фильтр',
@@ -69,12 +69,13 @@ export default {
   filterLoss: 'Фильтры отнимают {x} ступ. света',
   expose: 'Экспонировать правильно',
   exposed: 'Экспозиция выставлена',
+  github: "Помочь проекту на GitHub",
   scenes: {
     summer: 'Лето · полуденное солнце', spring: 'Весна', autumn: 'Осень', winter: 'Зима · снег', overcast: 'Пасмурно',
     golden: 'Золотой час', blue: 'Синий час', night: 'Ночь · гирлянда', hall: 'Свадебный зал', disco: 'Банкетный зал · диско-свет',
   },
   wbModes: { auto: 'Авто (AWB)', daylight: 'Дневной свет', cloudy: 'Облачно', tungsten: 'Лампа накаливания', kelvin: 'Кельвины (вручную)' },
   classes: { macro: 'Макро / предмет', portrait: 'Портрет', group: 'Группа / событие', street: 'Улица / архитектура', landscape: 'Пейзаж' },
-  sensors: { webcam: 'Веб-камера', phone: 'Смартфон', ff: '35 мм (полный кадр)', '1in': '1 дюйм', '6x6': '6×6 (средний формат)', '6x7': '6×7 (средний формат)', custom: 'Свой размер' },
+  sensors: { mft: 'Micro Four Thirds', apsc: 'APS-C', 'apsc-canon': 'APS-C (Canon)', webcam: 'Веб-камера', phone: 'Смартфон', ff: '35 мм (полный кадр)', '1in': '1 дюйм', '6x6': '6×6 (средний формат)', '6x7': '6×7 (средний формат)', custom: 'Свой размер' },
   subjects: { human: 'Человек', desk: 'Человек за столом', smallDog: 'Маленькая собака', mediumDog: 'Средняя собака', largeDog: 'Крупная собака' },
 };

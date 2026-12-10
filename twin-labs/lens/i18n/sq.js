@@ -56,7 +56,7 @@ export default {
   standard: 'Standard (Rec.709)',
   logGeneric: 'Log (i sheshtë)',
   lutPreview: 'Parapamje me LUT Rec.709',
-  logTip: 'Log nis nga ISO {x}; jepi rreth një ndalesë dritë më shumë (ETTR)',
+  logTip: 'Log nis nga ISO {x}; ekspozo rreth +1 ndalesë më ndriçshëm (ETTR)',
   wb: 'Balanca e bardhë',
   filters: 'Filtrat',
   nd: 'Filtri ND',
@@ -69,12 +69,13 @@ export default {
   filterLoss: 'Filtrat heqin {x} ndalesa dritë',
   expose: 'Ekspozo saktë',
   exposed: 'Ekspozimi u caktua',
+  github: "Ndihmo ta ndërtosh në GitHub",
   scenes: {
     summer: 'Verë · dielli i mesditës', spring: 'Pranverë', autumn: 'Vjeshtë', winter: 'Dimër · borë', overcast: 'Vrenjtur',
     golden: 'Ora e artë', blue: 'Ora blu', night: 'Natë · drita dekorative', hall: 'Sallë dasmash', disco: 'Sallë festash · drita disko',
   },
   wbModes: { auto: 'Automatike (AWB)', daylight: 'Dritë dite', cloudy: 'Me re', tungsten: 'Llambë inkandeshente', kelvin: 'Kelvin (manuale)' },
   classes: { macro: 'Makro / produkt', portrait: 'Portret', group: 'Grup / eveniment', street: 'Rrugë / arkitekturë', landscape: 'Peizazh' },
-  sensors: { webcam: 'Kamerë uebi', phone: 'Telefon', ff: '35 mm (format i plotë)', '1in': '1 inç', '6x6': '6×6 (format i mesëm)', '6x7': '6×7 (format i mesëm)', custom: 'Madhësi e zgjedhur' },
+  sensors: { mft: 'Micro Four Thirds', apsc: 'APS-C', 'apsc-canon': 'APS-C (Canon)', webcam: 'Kamerë uebi', phone: 'Telefon', ff: '35 mm (format i plotë)', '1in': '1 inç', '6x6': '6×6 (format i mesëm)', '6x7': '6×7 (format i mesëm)', custom: 'Madhësi e zgjedhur' },
   subjects: { human: 'Person', desk: 'Person në tavolinë', smallDog: 'Qen i vogël', mediumDog: 'Qen mesatar', largeDog: 'Qen i madh' },
 };
